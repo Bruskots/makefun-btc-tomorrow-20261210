@@ -19,6 +19,9 @@ ENTRY = "Bitcoin closes at $51,750 tomorrow as a soft US CPI print reignites the
 
 
 def main() -> None:
+    # Gate (RULES.txt): entry must be 1-160 UTF-8 chars, not only whitespace.
+    assert 1 <= len(ENTRY) <= 160, f"entry length {len(ENTRY)} outside 1-160 chars"
+    assert ENTRY.strip(), "entry must not be only whitespace"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
